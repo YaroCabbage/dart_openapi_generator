@@ -1,0 +1,9 @@
+.dart_tool/
+.packages
+pubspec.lock
+pubspec_overrides.yaml
+build/
+.idea/
+*.iml
+.melos/
+mek-packages/

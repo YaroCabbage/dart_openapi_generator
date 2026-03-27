@@ -1,0 +1,15 @@
+name: open_api_generator_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+dev_dependencies:
+  melos: ^6.3.2
+
+workspace:
+  - shelf_packages/open_api_specification
+  - shelf_packages/shelf_open_api
+  - shelf_packages/shelf_open_api_generator
+  - shelf_packages/shelf_routing
+  - shelf_packages/shelf_routing_generator
