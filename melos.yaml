@@ -1,5 +1,5 @@
 name: open_api_generator
-repository: https://github.com/yaroslav-nickolaev/open_api_generator
+repository: https://github.com/YaroCabbage/dart_openapi_generator
 
 packages:
   - shelf_packages/*

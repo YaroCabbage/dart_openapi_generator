@@ -1,8 +1,8 @@
 name: shelf_open_api_generator
 description: Open api specs generators from dart code for shelf package.
-repository: https://github.com/yaroslav-nickolaev/open_api_generator
-issue_tracker: https://github.com/yaroslav-nickolaev/open_api_generator/issues
-homepage: https://github.com/yaroslav-nickolaev/open_api_generator
+repository: https://github.com/YaroCabbage/dart_openapi_generator
+issue_tracker: https://github.com/YaroCabbage/dart_openapi_generator/issues
+homepage: https://github.com/YaroCabbage/dart_openapi_generator
 version: 3.2.2
 
 environment:
