@@ -5,7 +5,7 @@ environment:
   sdk: ^3.8.0
 
 dev_dependencies:
-  melos: ^6.3.2
+  melos: ^7.5.0
 
 workspace:
   - shelf_packages/open_api_specification
@@ -13,3 +13,34 @@ workspace:
   - shelf_packages/shelf_open_api_generator
   - shelf_packages/shelf_routing
   - shelf_packages/shelf_routing_generator
+
+melos:
+  repository: https://github.com/YaroCabbage/dart_openapi_generator
+
+  scripts:
+    test:
+      run: dart test
+      exec:
+        concurrency: 1
+        failFast: true
+      packageFilters:
+        dirExists: test
+      description: Run tests in all packages.
+
+    analyze:
+      run: dart analyze .
+      exec:
+        concurrency: 5
+      description: Run dart analyze in all packages.
+
+    format:
+      run: dart format .
+      description: Format all Dart files.
+
+    generate:
+      run: dart run build_runner build --delete-conflicting-outputs
+      exec:
+        concurrency: 1
+      packageFilters:
+        dependsOn: build_runner
+      description: Run build_runner in packages that use it.
