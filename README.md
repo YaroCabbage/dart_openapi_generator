@@ -137,6 +137,10 @@ dart_openapi_generator/
 
 See the [shelf_open_api_generator README](shelf_packages/shelf_open_api_generator/README.md) for full documentation.
 
+## Credits
+
+This project is based on [shelf_open_api_generator](https://pub.dev/packages/shelf_open_api_generator) originally created by [BreX900](https://github.com/BreX900) as part of [mek-packages](https://github.com/BreX900/mek-packages).
+
 ## License
 
 See [LICENSE](shelf_packages/shelf_open_api_generator/LICENSE).
