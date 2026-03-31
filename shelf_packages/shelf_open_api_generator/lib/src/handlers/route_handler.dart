@@ -49,7 +49,7 @@ class OpenRouteHandler {
       summary: doc.summary ?? element.displayName,
       description: doc.description,
       operationId: element.displayName,
-      deprecated: element.hasDeprecated,
+      deprecated: element.metadata.hasDeprecated,
       parameters: _buildParameters(),
       requestBody: _buildRequestBody(),
       responses: {

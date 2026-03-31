@@ -27,7 +27,7 @@ dependencies:
 
   collection: ^1.19.1
 
-  analyzer: '>=9.0.0 <11.0.0'
+  analyzer: '>=10.0.0 <11.0.0'
   build: ^4.0.3
   source_gen: ^4.1.1
 
