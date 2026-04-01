@@ -25,7 +25,10 @@ class OpenRouteHandler {
   final String? requestContentType;
 
   String get verb => handler.verb;
-  String get path => '$pathPrefix${handler.path}';
+
+  /// Конвертируем shelf-формат `<param>` в OpenAPI-формат `{param}`
+  String get path =>
+      '$pathPrefix${handler.path}'.replaceAllMapped(RegExp(r'<(\w+)>'), (m) => '{${m[1]}}');
 
   const OpenRouteHandler._({
     required this.handler,
@@ -115,8 +118,9 @@ class OpenRouteHandler {
         }) ??
         handler.queryParameters.map((parameter) {
           final hasDefaultValue = parameter.hasDefaultValue;
-          final defaultValue =
-              hasDefaultValue ? _parseDefaultValueCode(parameter.defaultValueCode) : null;
+          final defaultValue = hasDefaultValue
+              ? _parseDefaultValueCode(parameter.defaultValueCode)
+              : null;
           final schema =
               schemasRegistry.tryRegisterV2(object: false, dartType: parameter.type) ??
               SchemaOpenApi(type: TypeOpenApi.string);
@@ -159,10 +163,7 @@ class OpenRouteHandler {
       default:
         content = GroupMediaOpenApi(json: media);
     }
-    return RequestBodyOpenApi(
-      required: true,
-      content: content,
-    );
+    return RequestBodyOpenApi(required: true, content: content);
   }
 
   ResponseOpenApi _buildResponse() {
@@ -265,10 +266,7 @@ class OpenRouteFinder {
             requestBody: openApiRoute.peek('requestBody')?.typeValue,
             responseBody: openApiRoute.peek('responseBody')?.typeValue,
             errorResponses: (openApiRoute.peek('responses')?.mapValue ?? {}).map((key, value) {
-              return MapEntry(
-                key.asReader.intValue,
-                value.asReader.typeValue,
-              );
+              return MapEntry(key.asReader.intValue, value.asReader.typeValue);
             }),
             requestContentType: openApiRoute.peek('requestContentType')?.stringValue,
           );
