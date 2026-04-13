@@ -274,7 +274,7 @@ class _SchemaResolver {
               schema: resolve(
                 doc: Doc.from(
                   (element.fields.firstWhereOrNull((e) => e.name == property.name)
-                          ?? element.accessors
+                          ?? element.getters
                               .firstWhereOrNull((e) => e.name == property.name))
                       ?.documentationComment,
                 ),
@@ -308,7 +308,7 @@ class _SchemaResolver {
     if (dartType is ParameterizedType && element.typeParameters.isNotEmpty) {
       final typeArgs = dartType.typeArguments;
       for (var i = 0; i < element.typeParameters.length && i < typeArgs.length; i++) {
-        typeSubstitution[element.typeParameters[i].name] = typeArgs[i];
+        typeSubstitution[element.typeParameters[i].name!] = typeArgs[i];
       }
     }
     return typeSubstitution;
@@ -335,7 +335,7 @@ class _SchemaResolver {
 
     // Find named factory constructors that redirect to subtypes
     final factories = element.constructors.where((c) {
-      return c.isFactory && c.name.isNotEmpty && c.redirectedConstructor != null;
+      return c.isFactory && (c.name?.isNotEmpty ?? false) && c.redirectedConstructor != null;
     }).toList();
 
     if (factories.isEmpty) {
@@ -382,9 +382,9 @@ class _SchemaResolver {
       final unionValueAnnotation = _freezedUnionValueChecker.firstAnnotationOf(factory);
       if (unionValueAnnotation != null) {
         discriminatorValue =
-            ConstantReader(unionValueAnnotation).peek('value')?.stringValue ?? transformValue(factory.name);
+            ConstantReader(unionValueAnnotation).peek('value')?.stringValue ?? transformValue(factory.name!);
       } else {
-        discriminatorValue = transformValue(factory.name);
+        discriminatorValue = transformValue(factory.name!);
       }
 
       discriminatorMapping[discriminatorValue] = '#/components/schemas/${variantElement.requireName}';
